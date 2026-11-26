@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AR DNS</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--sf:#14110bee;--ink:#f3ead7;--mut:#a89f88;--line:#3a3016;--ac:#d4af37;--ok:#2f9e5b;--bad:#c9382c;--wait:#e0a526;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.8 Tahoma,"Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background-color:#0a0a0a;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 900 360%22%3E%3Ctext x=%22450%22 y=%22260%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 font-size=%22250%22 letter-spacing=%2212%22 fill=%22none%22 stroke=%22%23d4af37%22 stroke-width=%222%22 opacity=%22.09%22%3EAR DNS%3C/text%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22%3E%3Cpath d=%22M30 0L60 30L30 60L0 30Z%22 fill=%22none%22 stroke=%22%23d4af37%22 stroke-width=%22.6%22 opacity=%22.12%22/%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%221.2%22 fill=%22%23d4af37%22 opacity=%22.25%22/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% -10%,#3b2d0b 0,#0a0a0a 58%);background-repeat:no-repeat,repeat,no-repeat;background-position:center 58%,0 0,0 0;background-size:min(92vw,920px),60px 60px,auto;background-attachment:fixed}
+header{background:linear-gradient(180deg,#000d,#16110add);backdrop-filter:blur(6px);padding:16px 16px 0;border-bottom:2px solid var(--ac)}
+.hd{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 8px}
+header h1{margin:0;font:700 28px Georgia,"Times New Roman",serif;letter-spacing:.14em;background:linear-gradient(90deg,#f6e08f,#c9a227,#f6e08f);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;color:#cdbd8a;font-size:13px}
+nav{display:flex;gap:4px;max-width:900px;margin:0 auto;overflow-x:auto}
+nav button{flex:none;background:transparent;border:0;color:#e9dcae;opacity:.75;padding:10px 16px;font:inherit;cursor:pointer;border-radius:10px 10px 0 0}
+nav button.on{background:#0a0a0a;color:var(--ac);opacity:1;font-weight:700}
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+h2{font-size:18px;margin:0 0 12px;color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:0 6px 18px #0007}
+.card h3{margin:0 0 4px;font-size:16px}
+.price{font-size:20px;font-weight:700;color:var(--ac)}
+.mut{color:var(--mut);font-size:13px}
+button.b{display:inline-block;background:linear-gradient(135deg,#f3dc84,#c9a227);color:#1a1405;font-weight:700;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.b:hover{filter:brightness(1.1)}
+button.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button.ok{background:var(--ok);color:#fff}button.no{background:var(--bad);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#000a;color:var(--ink);font:inherit}
+input[type=range]{padding:0;accent-color:var(--ac);margin:10px 0}
+.ltr{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 140px}.row>button{flex:none}
+.tag{display:inline-block;padding:1px 10px;border-radius:20px;font-size:12px;border:1px solid currentColor}
+.t-pending{color:var(--wait)}.t-approved{color:var(--ok)}.t-rejected{color:var(--bad)}
+.box{background:#000a;border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.cardnum{color:var(--ac);font-size:20px;letter-spacing:2px;direction:ltr;text-align:center}
+.lic{font-size:18px;letter-spacing:2px;direction:ltr;text-align:center;font-weight:700;color:var(--ac)}
+img.rc{max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ac);color:#1a1405;font-weight:700;padding:10px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.show{opacity:1}
+dialog{border:1px solid var(--ac);border-radius:var(--r);padding:16px;max-width:92vw;width:440px;background:#120f08;color:var(--ink)}
+dialog::backdrop{background:#000b}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+.scroll{overflow-x:auto}.hide{display:none}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button,.chip{padding:10px;border:1px solid var(--line);background:#000a;color:var(--mut);border-radius:10px;font:inherit;cursor:pointer}
+.seg button{flex:1}
+.seg button.on,.chip.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+pre.cfg{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;background:#000;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.6 ui-monospace,Consolas,monospace;color:var(--ac);margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <svg viewBox="0 0 48 48" width="50" height="50" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e08f"/><stop offset="1" stop-color="#b8901f"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="#000" stroke="url(#g)" stroke-width="2.5"/><ellipse cx="24" cy="24" rx="9" ry="21" fill="none" stroke="url(#g)" stroke-width="1.2" opacity=".55"/><path d="M3 24h42M7 14h34M7 34h34" stroke="url(#g)" stroke-width="1.2" opacity=".55" fill="none"/><text x="24" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="url(#g)" stroke="#000" stroke-width=".8" paint-order="stroke">AR</text></svg>
+    <div><h1 id="brand">AR DNS</h1><p>دی‌ان‌اس و VPN با حجم دلخواه</p></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+
+<script>
+const KEY='ar_dns_v2';let mem=null;
+const defaults={settings:{brand:'AR DNS',card:'6037-0000-0000-0000',holder:'نام صاحب کارت',adminPass:'admin123',vpn:{ppg:3000,min:5,max:500,days:30,presets:'10,20,50,100'}},dns:[
+ {id:'d1',name:'شکن',p:'178.22.122.100',s:'185.51.200.2',price:50000},
+ {id:'d2',name:'۴۰۳',p:'10.202.10.202',s:'10.202.10.102',price:40000},
+ {id:'d3',name:'الکترو',p:'78.157.42.100',s:'78.157.42.101',price:45000}],orders:[],licenses:[]};
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return mem||JSON.parse(JSON.stringify(defaults))}
+function save(){mem=db;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+let db=load();
+const S={tab:'shop',cat:'dns',admin:false,atab:'orders',lic:null,gb:0};
+try{S.lic=localStorage.getItem(KEY+'_lic')}catch(e){}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n).toLocaleString('fa-IR')+' تومان';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const code=(n,a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789')=>Array.from({length:n},()=>a[Math.floor(Math.random()*a.length)]).join('');
+const newLicense=()=>'AR-'+code(4)+'-'+code(4)+'-'+code(4);
+const track=()=>'T'+code(7,'0123456789');
+const stText={pending:'در انتظار بررسی',approved:'تأیید شده',rejected:'رد شده'};
+const V=()=>db.settings.vpn;
+const vprice=g=>Math.round(g*V().ppg);
+const dnsOf=id=>db.dns.find(d=>d.id===id);
+const oName=o=>o.kind==='vpn'?`VPN ${o.gb} گیگ`:(dnsOf(o.dnsId)?.name||'حذف‌شده');
+const lName=l=>l.kind==='vpn'?`VPN ${l.gb} گیگ`:(dnsOf(l.dnsId)?.name||'—');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+function copy(txt){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('کپی شد')).catch(()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('کپی شد')}catch(e){toast('کپی نشد')}a.remove()})}
+function readImg(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const m=900,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};im.src=fr.result};fr.readAsDataURL(file)})}
+function openDlg(h){const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal()}
+function closeDlg(){const d=$('#dlg');if(d.open)d.close()}
+
+function render(){
+  $('#brand').textContent=db.settings.brand;document.title=db.settings.brand;
+  const tabs=[['shop','خرید'],['track','پیگیری سفارش'],['mine','لایسنس من'],['admin','پنل مدیر']];
+  $('#nav').innerHTML=tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
+  $('#app').innerHTML=({shop:shopView,track:trackView,mine:mineView,admin:adminView})[S.tab]();
+}
+
+/* ---------- مشتری ---------- */
+function vpnBox(){
+  const v=V(),pr=v.presets.split(',').map(Number).filter(n=>n>=v.min&&n<=v.max);
+  const g=S.gb>=v.min&&S.gb<=v.max?S.gb:(pr[0]||v.min);S.gb=g;
+  return `<div class="card"><h3>حجم دلخواه خود را انتخاب کنید</h3>
+  <p class="mut">هر گیگ ${money(v.ppg)} | اعتبار ${v.days} روز | کانفیگ بعد از تأیید پرداخت برای شما ساخته می‌شود.</p>
+  <div class="chips">${pr.map(n=>`<button class="chip ${n===g?'on':''}" data-act="chip" data-v="${n}">${n} گیگ</button>`).join('')}</div>
+  <input type="range" id="gbr" min="${v.min}" max="${v.max}" value="${g}" aria-label="حجم">
+  <div class="row"><div><label>حجم (گیگابایت)</label><input id="gb" type="number" class="ltr" min="${v.min}" max="${v.max}" value="${g}"></div><div><label>مبلغ قابل پرداخت</label><div class="price" id="gbp">${money(vprice(g))}</div></div></div>
+  <br><button class="b" data-act="buyVpn">خرید</button></div>`;
+}
+function setGb(n){const v=V();n=Math.min(v.max,Math.max(v.min,Math.round(n)||v.min));S.gb=n;$('#gb').value=n;$('#gbr').value=n;$('#gbp').textContent=money(vprice(n));document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',Number(c.dataset.v)===n))}
+
+function shopView(){
+  const seg=`<div class="seg"><button class="${S.cat==='dns'?'on':''}" data-act="cat" data-v="dns">دی‌ان‌اس</button><button class="${S.cat==='vpn'?'on':''}" data-act="cat" data-v="vpn">VPN (حجم دلخواه)</button></div>`;
+  if(S.cat==='vpn')return seg+vpnBox();
+  if(!db.dns.length)return seg+'<div class="card">هنوز دی‌ان‌اسی ثبت نشده است.</div>';
+  return seg+`<div class="grid">`+db.dns.map(d=>`<div class="card"><h3>${esc(d.name)}</h3><div class="price">${money(d.price)}</div>
+   <p class="mut">بعد از تأیید پرداخت، لایسنس اختصاصی دریافت می‌کنید.</p><button class="b" data-act="buy" data-id="${d.id}">خرید</button></div>`).join('')+`</div>`;
+}
+function trackView(){return `<h2>پیگیری سفارش</h2><div class="card"><label>کد پیگیری</label><div class="row"><input id="tk" class="ltr" placeholder="T1234567"><button class="b" data-act="find">نمایش</button></div></div><div id="tkres"></div>`}
+function orderCard(o){
+  let x=`<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>${esc(oName(o))}</b><span class="tag t-${o.status}">${stText[o.status]}</span></div><p class="mut">مبلغ: ${money(o.price)}</p>`;
+  if(o.status==='approved')x+=`<div class="box">لایسنس شما:<div class="lic">${o.license}</div><button class="b g" data-act="cp" data-v="${o.license}">کپی لایسنس</button> <button class="b" data-act="useLic" data-v="${o.license}">مشاهده</button></div>`;
+  if(o.status==='rejected')x+=`<div class="box"><b>دلیل رد:</b> ${esc(o.note||'—')}<br><button class="b" style="margin-top:8px" data-act="resend" data-id="${o.id}">ارسال دوباره رسید (${money(o.price)})</button></div>`;
+  if(o.status==='pending')x+=`<p class="mut">رسید شما ارسال شده و منتظر تأیید مدیر است.</p>`;
+  return x+`</div>`;
+}
+function mineView(){
+  const l=db.licenses.find(x=>x.code===S.lic&&x.active);
+  if(l){let body;
+   if(l.kind==='vpn')body=`<h3>VPN — ${l.gb} گیگ</h3><p class="mut">اعتبار: ${V().days} روز از زمان تحویل</p>`+(l.cfg?`<div class="box">کانفیگ شما<pre class="cfg">${esc(l.cfg)}</pre><button class="b g" data-act="cp" data-v="${esc(l.cfg)}">کپی کانفیگ</button></div>`:'<div class="box">پرداخت تأیید شد. کانفیگ شما در حال آماده‌سازی است؛ کمی بعد دوباره وارد شوید.</div>');
+   else{const d=dnsOf(l.dnsId);body=d?`<h3>${esc(d.name)}</h3><div class="box">دی‌ان‌اس اول<div class="lic">${esc(d.p)}</div><button class="b g" data-act="cp" data-v="${esc(d.p)}">کپی</button></div><div class="box">دی‌ان‌اس دوم<div class="lic">${esc(d.s)}</div><button class="b g" data-act="cp" data-v="${esc(d.s)}">کپی</button></div>`:'<p>این دی‌ان‌اس دیگر موجود نیست.</p>'}
+   return `<h2>لایسنس فعال</h2><div class="card"><div class="lic">${l.code}</div>${body}<br><button class="b g" data-act="logout">خروج از لایسنس</button></div>`}
+  return `<h2>فعال‌سازی لایسنس</h2><div class="card"><label>کد لایسنس</label><div class="row"><input id="lc" class="ltr" placeholder="AR-XXXX-XXXX-XXXX"><button class="b" data-act="activate">فعال‌سازی</button></div></div>`;
+}
+
+/* ---------- مدیر ---------- */
+function adminView(){
+  if(!S.admin)return `<h2>ورود مدیر</h2><div class="card"><label>رمز عبور</label><div class="row"><input id="ap" type="password" class="ltr"><button class="b" data-act="login">ورود</button></div><p class="mut">رمز پیش‌فرض: admin123 (حتماً در تنظیمات عوض کنید)</p></div>`;
+  const pend=db.orders.filter(o=>o.status==='pending').length;
+  const at=[['orders','سفارش‌ها'+(pend?` (${pend})`:'')],['dns','دی‌ان‌اس‌ها'],['lics','لایسنس‌ها'],['set','تنظیمات و VPN']];
+  return `<div class="row" style="margin-bottom:12px">`+at.map(t=>`<button class="b ${S.atab===t[0]?'':'g'}" data-act="atab" data-v="${t[0]}">${t[1]}</button>`).join('')+`<button class="b g" data-act="alogout">خروج</button></div>`+({orders:aOrders,dns:aDns,lics:aLics,set:aSet})[S.atab]();
+}
+function aOrders(){
+  if(!db.orders.length)return '<div class="card">سفارشی ثبت نشده است.</div>';
+  return [...db.orders].reverse().map(o=>`<div class="card" style="margin-bottom:10px">
+   <div class="row" style="justify-content:space-between"><b>${esc(oName(o))} — ${money(o.price)}</b><span class="tag t-${o.status}">${stText[o.status]}</span></div>
+   <p class="mut">${esc(o.name)} | ${esc(o.phone)} | پیگیری: ${o.track} | ${new Date(o.created).toLocaleString('fa-IR')}</p>
+   ${o.receipt?`<img class="rc" src="${o.receipt}" alt="رسید" data-act="zoom" data-id="${o.id}">`:''}
+   ${o.status==='approved'?`<div class="box">لایسنس: <span class="ltr">${o.license}</span></div>`:''}
+   ${o.status==='rejected'?`<div class="box">دلیل رد: ${esc(o.note||'—')}</div>`:''}
+   ${o.status!=='approved'?`<div class="row" style="margin-top:8px"><button class="b ok" data-act="approve" data-id="${o.id}">تأیید پرداخت</button><button class="b no" data-act="reject" data-id="${o.id}">رد کردن</button></div>`:''}</div>`).join('');
+}
+function aDns(){
+  return `<div class="card"><h3>افزودن دی‌ان‌اس</h3><label>نام</label><input id="n_name">
+  <div class="row"><div><label>دی‌ان‌اس اول</label><input id="n_p" class="ltr" placeholder="1.1.1.1"></div><div><label>دی‌ان‌اس دوم</label><input id="n_s" class="ltr" placeholder="1.0.0.1"></div></div>
+  <label>قیمت (تومان)</label><input id="n_price" type="number" min="0"><br><br><button class="b" data-act="addDns">افزودن</button></div>
+  <h2 style="margin-top:18px">لیست و قیمت‌ها</h2><div class="card scroll"><table><tr><th>نام</th><th>آدرس‌ها</th><th>قیمت</th><th></th></tr>`+
+  db.dns.map(d=>`<tr><td>${esc(d.name)}</td><td class="ltr">${esc(d.p)}<br>${esc(d.s)}</td><td><input type="number" min="0" value="${d.price}" data-act="price" data-id="${d.id}" style="width:110px"></td><td><button class="b no" data-act="delDns" data-id="${d.id}">حذف</button></td></tr>`).join('')+`</table></div>`;
+}
+function aLics(){
+  return `<div class="card"><h3>ساخت لایسنس دستی</h3><label>محصول</label><select id="l_dns"><option value="vpn">VPN</option>${db.dns.map(d=>`<option value="${d.id}">DNS - ${esc(d.name)}</option>`).join('')}</select>
+  <label>حجم (فقط برای VPN)</label><input id="l_gb" type="number" min="1" class="ltr"><label>کانفیگ (فقط برای VPN)</label><textarea id="l_cfg" class="ltr" rows="2"></textarea><br><button class="b" data-act="mkLic">ساخت لایسنس</button></div>
+  <h2 style="margin-top:18px">همه لایسنس‌ها</h2><div class="card scroll"><table><tr><th>کد</th><th>محصول</th><th>وضعیت</th><th></th></tr>`+
+  (db.licenses.length?db.licenses.map(l=>`<tr><td class="ltr">${l.code}</td><td>${esc(lName(l))}${l.kind==='vpn'&&!l.cfg?' <span class="tag t-pending">بدون کانفیگ</span>':''}</td><td>${l.active?'فعال':'لغو شده'}</td><td>${l.kind==='vpn'?`<button class="b g" data-act="editLic" data-v="${l.code}">ویرایش</button> `:''}<button class="b g" data-act="toggleLic" data-v="${l.code}">${l.active?'لغو':'فعال‌سازی'}</button></td></tr>`).join(''):'<tr><td colspan="4">لایسنسی نیست.</td></tr>')+`</table></div>`;
+}
+function aSet(){const s=db.settings,v=s.vpn;return `<div class="card"><h3>تنظیمات VPN (گیگی)</h3>
+  <div class="row"><div><label>قیمت هر گیگ (تومان)</label><input id="v_ppg" type="number" min="0" value="${v.ppg}"></div><div><label>اعتبار (روز)</label><input id="v_days" type="number" min="1" value="${v.days}"></div></div>
+  <div class="row"><div><label>حداقل حجم (گیگ)</label><input id="v_min" type="number" min="1" value="${v.min}"></div><div><label>حداکثر حجم (گیگ)</label><input id="v_max" type="number" min="1" value="${v.max}"></div></div>
+  <label>حجم‌های پیشنهادی (با کاما جدا کنید)</label><input id="v_pre" class="ltr" value="${esc(v.presets)}"></div>
+  <div class="card" style="margin-top:12px"><h3>تنظیمات فروشگاه</h3><label>نام فروشگاه</label><input id="s_brand" value="${esc(s.brand)}">
+  <label>شماره کارت</label><input id="s_card" class="ltr" value="${esc(s.card)}"><label>نام صاحب کارت</label><input id="s_holder" value="${esc(s.holder)}">
+  <label>رمز مدیر</label><input id="s_pass" class="ltr" value="${esc(s.adminPass)}"></div><br><button class="b" data-act="saveSet">ذخیره همه تنظیمات</button>`}
+
+/* ---------- دیالوگ‌ها ---------- */
+function buyDialog(kind,id,gb,o){
+  const s=db.settings,price=o?o.price:(kind==='vpn'?vprice(gb):dnsOf(id).price),title=kind==='vpn'?`VPN ${gb} گیگ`:dnsOf(id).name;
+  openDlg(`<h3>${o?'ارسال دوباره رسید':'خرید'} ${esc(title)}</h3>
+  <div class="box">مبلغ قابل پرداخت: <b>${money(price)}</b><br>به کارت زیر واریز کنید:<div class="cardnum">${esc(s.card)}</div><div class="mut" style="text-align:center">${esc(s.holder)}</div>
+  <button class="b g" data-act="cp" data-v="${esc(s.card.replace(/\D/g,''))}">کپی شماره کارت</button></div>
+  ${o?'':`<label>نام شما</label><input id="b_name"><label>شماره تماس یا آیدی تلگرام</label><input id="b_phone" class="ltr">`}
+  <label>عکس رسید پرداخت</label><input id="b_file" type="file" accept="image/*">
+  <div class="row" style="margin-top:14px"><button class="b" data-act="${o?'doResend':'doBuy'}" data-kind="${kind}" data-id="${o?o.id:id||''}" data-gb="${gb||0}">ارسال رسید</button><button class="b g" data-act="close">بستن</button></div>`);
+}
+function rejectDialog(id){
+  const o=db.orders.find(x=>x.id===id);
+  openDlg(`<h3>رد سفارش</h3><label>دلیل (برای مشتری نمایش داده می‌شود)</label><textarea id="r_note" rows="2" placeholder="مثلاً: مبلغ ناقص واریز شده"></textarea>
+  <label>قیمت جدید برای این سفارش</label><input id="r_price" type="number" min="0" value="${o.price}">
+  ${o.kind==='dns'?'<label><input type="checkbox" id="r_all" style="width:auto"> قیمت پایه‌ی این دی‌ان‌اس هم عوض شود</label>':''}
+  <div class="row" style="margin-top:14px"><button class="b no" data-act="doReject" data-id="${id}">رد و ثبت قیمت</button><button class="b g" data-act="close">انصراف</button></div>`);
+}
+function vpnApproveDialog(id){
+  const o=db.orders.find(x=>x.id===id);
+  openDlg(`<h3>تأیید و تحویل کانفیگ</h3><label>حجم (گیگ)</label><input id="a_gb" type="number" min="1" value="${o.gb}">
+  <label>متن یا لینک کانفیگ (می‌توانید بعداً از بخش لایسنس‌ها وارد کنید)</label><textarea id="a_cfg" class="ltr" rows="4"></textarea>
+  <div class="row" style="margin-top:14px"><button class="b ok" data-act="doApproveVpn" data-id="${id}">تأیید و ساخت لایسنس</button><button class="b g" data-act="close">انصراف</button></div>`);
+}
+function editLicDialog(c){
+  const l=db.licenses.find(x=>x.code===c);
+  openDlg(`<h3>ویرایش ${l.code}</h3><label>حجم (گیگ)</label><input id="e_gb" type="number" min="1" value="${l.gb}"><label>کانفیگ</label><textarea id="e_cfg" class="ltr" rows="4">${esc(l.cfg||'')}</textarea>
+  <div class="row" style="margin-top:14px"><button class="b" data-act="doEditLic" data-v="${c}">ذخیره</button><button class="b g" data-act="close">انصراف</button></div>`);
+}
+function makeLic(o,extra){const c=newLicense();db.licenses.push(Object.assign({code:c,kind:'dns',dnsId:'',gb:0,cfg:'',orderId:o?o.id:null,active:true},extra));return c}
+
+/* ---------- رویدادها ---------- */
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el||el.tagName==='INPUT')return;
+  const a=el.dataset.act,id=el.dataset.id,v=el.dataset.v,val=i=>($(i)?.value||'').trim();
+  if(a==='tab'){S.tab=v;render()}
+  else if(a==='cat'){S.cat=v;render()}
+  else if(a==='chip')setGb(Number(v));
+  else if(a==='close')closeDlg();
+  else if(a==='cp')copy(v);
+  else if(a==='buy')buyDialog('dns',id);
+  else if(a==='buyVpn'){const g=Number($('#gb').value),m=V();if(!Number.isInteger(g)||g<m.min||g>m.max)return toast(`حجم باید بین ${m.min} تا ${m.max} گیگ باشد`);buyDialog('vpn','',g)}
+  else if(a==='resend'){const o=db.orders.find(x=>x.id===id);buyDialog(o.kind,o.dnsId,o.gb,o)}
+  else if(a==='doBuy'){
+    const name=val('#b_name'),phone=val('#b_phone'),f=$('#b_file').files[0],kind=el.dataset.kind,gb=Number(el.dataset.gb);
+    if(!name||!phone||!f)return toast('نام، تماس و رسید را کامل کنید');
+    let img;try{img=await readImg(f)}catch(x){return toast('عکس خوانده نشد')}
+    const o={id:uid(),track:track(),kind,dnsId:kind==='dns'?id:'',gb:kind==='vpn'?gb:0,name,phone,price:kind==='vpn'?vprice(gb):dnsOf(id).price,receipt:img,status:'pending',note:'',license:'',created:Date.now()};
+    db.orders.push(o);save();
+    openDlg(`<h3>سفارش ثبت شد</h3><p>این کد پیگیری را نگه دارید:</p><div class="lic">${o.track}</div><br><div class="row"><button class="b g" data-act="cp" data-v="${o.track}">کپی</button><button class="b" data-act="close">باشه</button></div>`);
+  }
+  else if(a==='doResend'){
+    const f=$('#b_file').files[0];if(!f)return toast('رسید را انتخاب کنید');
+    let img;try{img=await readImg(f)}catch(x){return toast('عکس خوانده نشد')}
+    const o=db.orders.find(x=>x.id===id);o.receipt=img;o.status='pending';o.note='';save();closeDlg();toast('رسید دوباره ارسال شد');
+    S.tab='track';render();$('#tk').value=o.track;showTrack();
+  }
+  else if(a==='find')showTrack();
+  else if(a==='activate'){const c=val('#lc').toUpperCase();if(!db.licenses.find(x=>x.code===c&&x.active))return toast('لایسنس معتبر نیست');S.lic=c;try{localStorage.setItem(KEY+'_lic',c)}catch(x){}render()}
+  else if(a==='useLic'){S.lic=v;try{localStorage.setItem(KEY+'_lic',v)}catch(x){}S.tab='mine';render()}
+  else if(a==='logout'){S.lic=null;try{localStorage.removeItem(KEY+'_lic')}catch(x){}render()}
+  else if(a==='login'){if(val('#ap')===db.settings.adminPass){S.admin=true;render()}else toast('رمز اشتباه است')}
+  else if(a==='alogout'){S.admin=false;render()}
+  else if(a==='atab'){S.atab=v;render()}
+  else if(a==='zoom'){const o=db.orders.find(x=>x.id===id);openDlg(`<img src="${o.receipt}" style="width:100%" alt="رسید"><br><br><button class="b g" data-act="close">بستن</button>`)}
+  else if(a==='approve'){
+    const o=db.orders.find(x=>x.id===id);
+    if(o.kind==='vpn')return vpnApproveDialog(id);
+    if(!o.license)o.license=makeLic(o,{kind:'dns',dnsId:o.dnsId});
+    o.status='approved';save();render();toast('تأیید شد و لایسنس ساخته شد');
+  }
+  else if(a==='doApproveVpn'){
+    const o=db.orders.find(x=>x.id===id),gb=Number(val('#a_gb'))||o.gb;
+    if(!o.license)o.license=makeLic(o,{kind:'vpn',gb,cfg:val('#a_cfg')});
+    o.gb=gb;o.status='approved';save();closeDlg();render();toast('تأیید شد');
+  }
+  else if(a==='reject')rejectDialog(id);
+  else if(a==='doReject'){
+    const o=db.orders.find(x=>x.id===id),p=Number(val('#r_price'));
+    o.status='rejected';o.note=val('#r_note');if(p>0)o.price=p;
+    if($('#r_all')?.checked&&p>0){const d=dnsOf(o.dnsId);if(d)d.price=p}
+    save();closeDlg();render();toast('سفارش رد شد');
+  }
+  else if(a==='addDns'){
+    const d={id:uid(),name:val('#n_name'),p:val('#n_p'),s:val('#n_s'),price:Number(val('#n_price'))};
+    if(!d.name||!d.p||val('#n_price')==='')return toast('نام، آدرس و قیمت لازم است');
+    db.dns.push(d);save();render();toast('اضافه شد');
+  }
+  else if(a==='delDns'){if(confirm('حذف شود؟')){db.dns=db.dns.filter(x=>x.id!==id);save();render()}}
+  else if(a==='mkLic'){
+    const k=val('#l_dns');let c;
+    if(k==='vpn'){const gb=Number(val('#l_gb'));if(!(gb>0))return toast('حجم را وارد کنید');c=makeLic(null,{kind:'vpn',gb,cfg:val('#l_cfg')})}
+    else c=makeLic(null,{kind:'dns',dnsId:k});
+    save();render();copy(c);
+  }
+  else if(a==='toggleLic'){const l=db.licenses.find(x=>x.code===v);l.active=!l.active;save();render()}
+  else if(a==='editLic')editLicDialog(v);
+  else if(a==='doEditLic'){const l=db.licenses.find(x=>x.code===v);l.gb=Number(val('#e_gb'))||l.gb;l.cfg=val('#e_cfg');save();closeDlg();render();toast('ذخیره شد')}
+  else if(a==='saveSet'){
+    const n=(i,d)=>Number(val(i))>0?Number(val(i)):d,s=db.settings,old=s.vpn;
+    Object.assign(s,{brand:val('#s_brand')||'AR DNS',card:val('#s_card'),holder:val('#s_holder'),adminPass:val('#s_pass')||'admin123'});
+    s.vpn={ppg:n('#v_ppg',old.ppg),days:n('#v_days',old.days),min:n('#v_min',old.min),max:n('#v_max',old.max),presets:val('#v_pre')||old.presets};
+    if(s.vpn.max<s.vpn.min)s.vpn.max=s.vpn.min;
+    save();render();toast('ذخیره شد');
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='gbr')setGb(Number(t.value));
+  else if(t.id==='gb'){const n=Number(t.value)||0;S.gb=n;$('#gbr').value=n;$('#gbp').textContent=money(vprice(n));document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',Number(c.dataset.v)===n))}
+});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.act==='price'){const d=dnsOf(el.dataset.id);d.price=Number(el.value)||0;save();toast('قیمت ذخیره شد')}});
+function showTrack(){const t=($('#tk').value||'').trim().toUpperCase(),o=db.orders.find(x=>x.track===t);$('#tkres').innerHTML=o?orderCard(o):'<div class="card" style="margin-top:12px">سفارشی با این کد پیدا نشد.</div>'}
+render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
